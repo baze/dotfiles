@@ -1,57 +1,58 @@
 {
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
       "if" : {
         "device" : {
-          "vendorID" : "0x46d",
-          "serialNumber" : "7753F8D9F13E7B6D",
+          "category" : "mouse",
           "productID" : "0xb023",
           "productName" : "MX Master 3",
-          "category" : "mouse"
+          "serialNumber" : "7753F8D9F13E7B6D",
+          "vendorID" : "0x46d"
         }
       },
+      "pointer" : {
+        "acceleration" : 0.5,
+        "disableAcceleration" : false,
+        "speed" : 0.08
+      },
       "scrolling" : {
-        "distance" : {
-          "vertical" : "auto"
-        },
-        "speed" : 0,
-        "reverse" : {
-          "horizontal" : true
-        },
         "acceleration" : {
           "horizontal" : 3,
           "vertical" : 1
-        }
-      },
-      "pointer" : {
-        "speed" : 0.08,
-        "disableAcceleration" : false,
-        "acceleration" : 0.5
-      }
-    },
-    {
-      "if" : {
-        "device" : {
-          "productID" : "0x269",
-          "serialNumber" : "c4-0b-31-00-67-db",
-          "category" : "mouse",
-          "vendorID" : "0x4c",
-          "productName" : "Magic Mouse"
-        }
-      },
-      "pointer" : {
-        "disableAcceleration" : false,
-        "acceleration" : 0.6875,
+        },
+        "distance" : {
+          "vertical" : "auto"
+        },
+        "reverse" : {
+          "horizontal" : true
+        },
         "speed" : 0
       }
     },
     {
       "if" : {
         "device" : {
+          "category" : "mouse",
+          "productID" : "0x269",
+          "productName" : "Magic Mouse",
+          "serialNumber" : "c4-0b-31-00-67-db",
+          "vendorID" : "0x4c"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 0.6875,
+        "disableAcceleration" : false,
+        "speed" : 0
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "trackpad",
           "productID" : "0x341",
-          "vendorID" : "0x5ac",
           "productName" : "Apple Internal Keyboard \/ Trackpad",
-          "category" : "trackpad"
+          "vendorID" : "0x5ac"
         }
       },
       "scrolling" : {
@@ -61,36 +62,36 @@
     {
       "if" : {
         "device" : {
-          "vendorID" : "0x46d",
-          "serialNumber" : "67F5F1CE",
           "category" : "mouse",
           "productID" : "0xb034",
-          "productName" : "MX Master 3S"
+          "productName" : "MX Master 3S",
+          "serialNumber" : "67F5F1CE",
+          "vendorID" : "0x46d"
         }
+      },
+      "pointer" : {
+        "acceleration" : 0.3,
+        "disableAcceleration" : false,
+        "speed" : 0.075
       },
       "scrolling" : {
         "reverse" : {
           "horizontal" : true
         }
-      },
-      "pointer" : {
-        "speed" : 0.08,
-        "acceleration" : 0.5
       }
     },
     {
       "if" : {
         "device" : {
-          "productName" : "Apple Internal Keyboard \/ Trackpad",
-          "vendorID" : "0x0",
           "category" : "trackpad",
-          "productID" : "0x0"
+          "productID" : "0x0",
+          "productName" : "Apple Internal Keyboard \/ Trackpad",
+          "vendorID" : "0x0"
         }
       },
       "scrolling" : {
         "reverse" : true
       }
     }
-  ],
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.10.0"
+  ]
 }

@@ -28,6 +28,15 @@ vim.keymap.set("n", "<leader>; ", "<cd>cprev<CR›zz", { desc = "Backward qfixli
 vim.keymap.set("n", "<leader>k", "<cmd>Inext<CR>zz", { desc = "Forward location list" })
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz", { desc = "Backward location list" })
 
+-- <C-l> is window navigation (see plugins/vim-tmux-navigator.lua), which shadows
+-- the default CTRL-L that clears multicursors. Do that on <Esc> instead, on top
+-- of what LazyVim's own <Esc> mapping does (clear hlsearch, stop snippet).
+vim.keymap.set("n", "<Esc>", function()
+	vim.cmd("nohlsearch|diffupdate")
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+	LazyVim.cmp.actions.snippet_stop()
+end, { desc = "Escape, clear hlsearch and multicursors" })
+
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 -- vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
