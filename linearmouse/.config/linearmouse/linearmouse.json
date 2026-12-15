@@ -70,9 +70,9 @@
         }
       },
       "pointer" : {
-        "acceleration" : 0.3,
+        "acceleration" : 0.5,
         "disableAcceleration" : false,
-        "speed" : 0.075
+        "speed" : 0.08
       },
       "scrolling" : {
         "reverse" : {
