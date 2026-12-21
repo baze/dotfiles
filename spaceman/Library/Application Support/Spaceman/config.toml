@@ -1,0 +1,219 @@
+# Ported from ~/.config/aerospace/aerospace.toml.
+# Docs: https://github.com/anomalyco/spaceman/blob/dev/docs/configuration.md
+version = 1
+
+[settings]
+# default-root-container-layout = 'tiles'
+layout = "dwindle"
+
+# [gaps] inner.* = 10, outer.* = 10
+[settings.gaps]
+inner = 10
+outer = 10
+
+# ---------------------------------------------------------------- workspaces
+# [workspace-to-monitor-force-assignment]
+# A missing display falls back to main, like AeroSpace's ['secondary', 'main'].
+[[workspaces]]
+workspace = 1
+monitor = "secondary"
+
+[[workspaces]]
+workspace = 2
+monitor = "main"
+
+[[workspaces]]
+workspace = 3
+monitor = "main"
+
+[[workspaces]]
+workspace = 4
+monitor = "secondary"
+
+[[workspaces]]
+workspace = 5
+monitor = "secondary"
+
+# 6, 9 and X had no forced monitor in AeroSpace. Spaceman would put 6-10 on the
+# secondary display by default, so pin them to main.
+[[workspaces]]
+workspace = 6
+monitor = "main"
+
+[[workspaces]]
+workspace = 9
+monitor = "main"
+
+# Named workspaces are opt-in; this entry is what enables "X".
+[[workspaces]]
+workspace = "X"
+monitor = "main"
+
+# ---------------------------------------------------------------- shortcuts
+# AeroSpace scheme: ctrl-shift-alt (meh) to focus/switch, plus cmd (hyper) to move.
+# defaults = false keeps Spaceman's built-in Option shortcuts out of the way.
+[shortcuts]
+defaults = false
+
+[shortcuts.bindings]
+# layout tiles horizontal vertical
+"ctrl+alt+shift+/" = "layout"
+# layout accordion horizontal vertical -> Fullscreen Layout (stack, one window in front)
+"ctrl+alt+shift+," = "fullscreen"
+# fullscreen
+"ctrl+alt+shift+f" = "fullscreen"
+
+# focus
+"ctrl+alt+shift+h" = "focus left"
+"ctrl+alt+shift+j" = "focus down"
+"ctrl+alt+shift+k" = "focus up"
+"ctrl+alt+shift+l" = "focus right"
+
+# move (also nests, which covers the service-mode join-with bindings)
+"ctrl+alt+shift+cmd+h" = "move-direction left"
+"ctrl+alt+shift+cmd+j" = "move-direction down"
+"ctrl+alt+shift+cmd+k" = "move-direction up"
+"ctrl+alt+shift+cmd+l" = "move-direction right"
+
+# workspace
+"ctrl+alt+shift+1" = "switch 1"
+"ctrl+alt+shift+2" = "switch 2"
+"ctrl+alt+shift+3" = "switch 3"
+"ctrl+alt+shift+4" = "switch 4"
+"ctrl+alt+shift+5" = "switch 5"
+"ctrl+alt+shift+6" = "switch 6"
+"ctrl+alt+shift+9" = "switch 9"
+"ctrl+alt+shift+x" = "switch X"
+
+# move-node-to-workspace
+"ctrl+alt+shift+cmd+1" = "move 1"
+"ctrl+alt+shift+cmd+2" = "move 2"
+"ctrl+alt+shift+cmd+3" = "move 3"
+"ctrl+alt+shift+cmd+4" = "move 4"
+"ctrl+alt+shift+cmd+5" = "move 5"
+"ctrl+alt+shift+cmd+6" = "move 6"
+"ctrl+alt+shift+cmd+9" = "move 9"
+"ctrl+alt+shift+cmd+x" = "move X"
+
+# workspace-back-and-forth
+"ctrl+alt+shift+tab" = "back-and-forth"
+# move-workspace-to-monitor --wrap-around next
+"ctrl+alt+shift+cmd+tab" = "move-workspace next"
+
+# Spaceman has no binding modes, so the resize and service modes become direct chords.
+# [mode.resize]: minus/equal = resize smart -50/+50, b = balance-sizes
+"ctrl+alt+shift+-" = "resize shrink"
+"ctrl+alt+shift+=" = "resize grow"
+"ctrl+alt+shift+b" = "balance"
+# [mode.service]: f = layout floating tiling
+"ctrl+alt+shift+space" = "float"
+
+# ---------------------------------------------------------------- rules
+# [[on-window-detected]] move-node-to-workspace. First match wins.
+# windows = "all" sends every window of the app, as AeroSpace did.
+[[rules]]
+bundle_id = "com.apple.Safari"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "com.google.Chrome"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "com.microsoft.teams2"
+action = "route"
+workspace = 4
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.mail"
+action = "route"
+workspace = 5
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.Home"
+action = "route"
+workspace = 6
+windows = "all"
+
+[[rules]]
+bundle_id = "com.fournova.Tower3"
+action = "route"
+workspace = 1
+windows = "all"
+
+[[rules]]
+bundle_id = "com.luckymarmot.Paw"
+action = "route"
+workspace = 1
+windows = "all"
+
+[[rules]]
+bundle_id = "com.tinyapp.TablePlus-setapp"
+action = "route"
+workspace = 1
+windows = "all"
+
+[[rules]]
+bundle_id = "com.liuliu.draw-things"
+action = "route"
+workspace = "X"
+windows = "all"
+
+# [[on-window-detected]] layout floating
+[[rules]]
+bundle_id = "com.pixelmatorteam.pixelmator.x"
+action = "float"
+
+[[rules]]
+bundle_id = "com.adobe.Photoshop"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.Preview"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.FaceTime"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.MobileSMS"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.AddressBook"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.reminders"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.Notes"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.iCal"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.weather"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.findmy"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.ScreenSharing"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.Siri"
+action = "float"
