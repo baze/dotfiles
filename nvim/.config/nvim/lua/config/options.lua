@@ -78,6 +78,27 @@ if vim.fn.executable("pbcopy") == 1 then
 		copy = { ["+"] = copy("+"), ["*"] = copy("*") },
 		paste = { ["+"] = { "pbpaste" }, ["*"] = { "pbpaste" } },
 	}
+elseif vim.fn.executable("xclip") + vim.fn.executable("xsel") + vim.fn.executable("wl-copy") == 0 then
+	-- Headless Linux box (the Pi): no system clipboard, so yank only via OSC 52 and
+	-- let p return the last yank made in this Neovim.
+	local last = { ["+"] = { {}, "v" }, ["*"] = { {}, "v" } }
+	local function copy(reg)
+		local osc52 = require("vim.ui.clipboard.osc52").copy(reg)
+		return function(lines, regtype)
+			last[reg] = { lines, regtype }
+			osc52(lines, regtype)
+		end
+	end
+	local function paste(reg)
+		return function()
+			return last[reg]
+		end
+	end
+	vim.g.clipboard = {
+		name = "OSC 52",
+		copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+		paste = { ["+"] = paste("+"), ["*"] = paste("*") },
+	}
 end
 
 vim.opt.virtualedit = "block"
