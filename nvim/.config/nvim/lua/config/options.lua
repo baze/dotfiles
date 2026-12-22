@@ -60,6 +60,26 @@ vim.opt.splitright = true
 
 vim.opt.clipboard = "unnamedplus"
 
+-- Yank to the local macOS clipboard AND, via OSC 52, to the clipboard of the machine
+-- the terminal is displayed on. That way a yank on the Mac mini (reached remotely
+-- from the MacBook) also lands in the MacBook's clipboard.
+-- Paste stays on pbpaste: reading the clipboard over OSC 52 makes terminals ask
+-- for permission, and Cmd-V covers pasting from the viewing machine.
+if vim.fn.executable("pbcopy") == 1 then
+	local function copy(reg)
+		local osc52 = require("vim.ui.clipboard.osc52").copy(reg)
+		return function(lines, regtype)
+			vim.fn.system({ "pbcopy" }, table.concat(lines, "\n"))
+			osc52(lines, regtype)
+		end
+	end
+	vim.g.clipboard = {
+		name = "pbcopy + OSC 52",
+		copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+		paste = { ["+"] = { "pbpaste" }, ["*"] = { "pbpaste" } },
+	}
+end
+
 vim.opt.virtualedit = "block"
 vim.g.lazyvim_picker = "snacks"
 
